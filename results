@@ -1,0 +1,176 @@
+python bench_numa_linalg.py --dtype float32 -n 3700
+╭───────────────────────────────────────────────────────────────────────╮
+│ bench_numa_linalg                                                     │
+│ Investigation de régression NumPy/SciPy vs serveur NUMA multi-sockets │
+╰───────────────────────────────────────────────────────────────────────╯
+╭───────────────────────── Reconnaissance topologique ─────────────────────────╮
+│ Modèle CPU        : Intel(R) Xeon(R) Gold 6154 CPU @ 3.00GHz                 │
+│ Cœurs physiques   : 36                                                       │
+│ Cœurs logiques    : 72  (affinité courante)                                  │
+│ Sockets / NUMA    : 2                                                        │
+│   node0 :  36 cœurs  [0..53]  distances=[10, 21]                             │
+│   node1 :  36 cœurs  [18..71]  distances=[21, 10]                            │
+│                                                                              │
+│ Backend BLAS      : mkl  v2026.1-Product                                     │
+│ Bibliothèque       :                                                         │
+│ /home/mcms/gourdonneauv/miniforge3/envs/numa_bench_mkl/lib/libmkl_rt.so.3    │
+│ Threads BLAS       : 36                                                      │
+│                                                                              │
+│ RAM totale         : 128,447 MiB                                             │
+│ RAM disponible     : 119,481 MiB                                             │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+OK Matrice SPD de contrôle (512×512, float32) générée et vérifiée (λ_min/λ_max >
+tol).
+OK Budget mémoire pour n=3700 float32: ~209 MiB (estimation prudente ×4).
+Threads BLAS testés : [1, 2, 4, 8, 16, 18, 32, 36, 72]
+╭───────────────────────────────────────────────────────────╮
+│ Scaling des threads BLAS/LAPACK                           │
+│ n=3700  dtype=float32  ops=['dot', 'cov', 'inv', 'sqrtm'] │
+│ threads testés : [1, 2, 4, 8, 16, 18, 32, 36, 72]         │
+╰───────────────────────────────────────────────────────────╯
+  dot    thr=  1  wall=  1.231s ±0.000  cpu=  1.240s  GF: 82.27  speedup=1.00x (eff 100%)
+  dot    thr=  2  wall=  0.804s ±0.000  cpu=  1.612s  GF:126.01  speedup=1.53x (eff 77%)
+  dot    thr=  4  wall=  0.676s ±0.000  cpu=  2.705s  GF:149.82  speedup=1.82x (eff 46%)
+  dot    thr=  8  wall=  0.501s ±0.000  cpu=  3.921s  GF:202.34  speedup=2.46x (eff 31%)
+  dot    thr= 16  wall=  0.109s ±0.000  cpu=  1.744s  GF:928.29  speedup=11.28x (eff 71%)
+  dot    thr= 18  wall=  0.453s ±0.000  cpu=  7.726s  GF:223.56  speedup=2.72x (eff 15%)
+  dot    thr= 32  wall=  0.071s ±0.000  cpu=  2.264s  GF:1428.85  speedup=17.37x (eff 54%)
+  dot    thr= 36  wall=  0.394s ±0.000  cpu= 13.871s  GF:257.37  speedup=3.13x (eff 9%)
+  dot    thr= 72  wall=  0.079s ±0.000  cpu=  2.829s  GF:1286.71  speedup=15.64x (eff 22%)
+  cov    thr=  1  wall=  0.847s ±0.000  cpu=  0.857s  GF:119.58  speedup=1.00x (eff 100%)
+  cov    thr=  2  wall=  0.474s ±0.000  cpu=  0.949s  GF:213.85  speedup=1.79x (eff 89%)
+  cov    thr=  4  wall=  0.298s ±0.000  cpu=  1.193s  GF:339.56  speedup=2.84x (eff 71%)
+  cov    thr=  8  wall=  0.237s ±0.000  cpu=  1.895s  GF:426.91  speedup=3.57x (eff 45%)
+  cov    thr= 16  wall=  0.198s ±0.000  cpu=  3.170s  GF:510.63  speedup=4.27x (eff 27%)
+  cov    thr= 18  wall=  0.196s ±0.000  cpu=  3.527s  GF:516.04  speedup=4.32x (eff 24%)
+  cov    thr= 32  wall=  0.235s ±0.000  cpu=  7.517s  GF:430.30  speedup=3.60x (eff 11%)
+  cov    thr= 36  wall=  0.240s ±0.000  cpu=  8.537s  GF:422.44  speedup=3.53x (eff 10%)
+  cov    thr= 72  wall=  0.234s ±0.000  cpu=  8.363s  GF:433.68  speedup=3.63x (eff 5%)
+  inv    thr=  1  wall=  0.587s ±0.000  cpu=  0.587s  GF:200.90  speedup=1.00x (eff 100%)
+  inv    thr=  2  wall=  0.406s ±0.000  cpu=  0.812s  GF:290.58  speedup=1.45x (eff 72%)
+  inv    thr=  4  wall=  0.316s ±0.000  cpu=  1.259s  GF:373.40  speedup=1.86x (eff 46%)
+  inv    thr=  8  wall=  0.267s ±0.000  cpu=  2.128s  GF:442.74  speedup=2.20x (eff 28%)
+  inv    thr= 16  wall=  0.260s ±0.000  cpu=  4.153s  GF:453.67  speedup=2.26x (eff 14%)
+  inv    thr= 18  wall=  0.266s ±0.000  cpu=  4.782s  GF:443.05  speedup=2.21x (eff 12%)
+  inv    thr= 32  wall=  0.270s ±0.000  cpu=  8.538s  GF:437.22  speedup=2.18x (eff 7%)
+  inv    thr= 36  wall=  0.267s ±0.000  cpu=  9.543s  GF:441.65  speedup=2.20x (eff 6%)
+  inv    thr= 72  wall=  0.292s ±0.000  cpu=  9.833s  GF:403.79  speedup=2.01x (eff 3%)
+  sqrtm  thr=  1  wall= 42.512s ±0.000  cpu= 42.154s  GF:     —  speedup=1.00x (eff 100%)
+  sqrtm  thr=  2  wall= 26.418s ±0.000  cpu= 46.340s  GF:     —  speedup=1.61x (eff 80%)
+  sqrtm  thr=  4  wall= 18.384s ±0.000  cpu= 53.648s  GF:     —  speedup=2.31x (eff 58%)
+  sqrtm  thr=  8  wall= 15.330s ±0.000  cpu= 76.249s  GF:     —  speedup=2.77x (eff 35%)
+  sqrtm  thr= 16  wall= 14.763s ±0.000  cpu=125.112s  GF:     —  speedup=2.88x (eff 18%)
+  sqrtm  thr= 18  wall= 28.124s ±0.000  cpu=194.513s  GF:     —  speedup=1.51x (eff 8%)
+  sqrtm  thr= 32  wall= 18.397s ±0.000  cpu=302.099s  GF:     —  speedup=2.31x (eff 7%)
+  sqrtm  thr= 36  wall= 18.762s ±0.000  cpu=337.393s  GF:     —  speedup=2.27x (eff 6%)
+  sqrtm  thr= 72  wall= 19.774s ±0.000  cpu=348.863s  GF:     —  speedup=2.15x (eff 3%)
+╭───────────────────────────────────────────╮
+│ Affinité NUMA                             │
+│ sockets=2  n=3700  dtype=float32          │
+│ Machine multi-sockets : 3 modes comparés. │
+╰───────────────────────────────────────────╯
+  all-sockets : 4 ops mesurées.
+  single-socket-local (node0, 36 cœurs) : 4 ops mesurées.
+  cross-socket-remote (run sur node1, données sur node0) : 4 ops mesurées.
+╭──────────────────────────────────────────────────╮
+│ Comparatif technologique NumPy vs Dask vs Xarray │
+│ n=3700  dtype=float32  threads_blas=36           │
+│ dask chunks : [1850, 925, 462]                   │
+╰──────────────────────────────────────────────────╯
+  numpy  dot   wall=  0.096s  GF=1058.41
+  numpy  cov   wall=  0.240s  GF=422.65
+  dask   dot  chunk=1850  wall=  0.355s  GF=285.43
+  dask   cov  chunk=1850  wall=  0.868s  GF=116.72
+  dask   dot  chunk=925   wall=  0.545s  GF=185.95
+  dask   cov  chunk=925   wall=  1.234s  GF=82.10
+  dask   dot  chunk=462   wall=  1.747s  GF=57.97
+  dask   cov  chunk=462   wall=  2.247s  GF=45.08
+  xarray dot    chunk=1850  wall=  0.093s  GF=1086.06
+  note : `inv` et `sqrtm` ne sont pas parallélisables par blocs (factorisation globale) -> monolithique SciPy reste SOTA pour ces ops.
+                          Phase threads — scaling BLAS                           
+                                                                                 
+  op      dtype     thr   wall (s)   ±IQR    CPU (s)   GF/s      speedup   eff%  
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  dot     float32   1     1.231      0.000   1.240     82.27     1.00x     100   
+  dot     float32   2     0.804      0.000   1.612     126.01    1.53x     77    
+  dot     float32   4     0.676      0.000   2.705     149.82    1.82x     46    
+  dot     float32   8     0.501      0.000   3.921     202.34    2.46x     31    
+  dot     float32   16    0.109      0.000   1.744     928.29    11.28x    71    
+  dot     float32   18    0.453      0.000   7.726     223.56    2.72x     15    
+  dot     float32   32    0.071      0.000   2.264     1428.85   17.37x    54    
+  dot     float32   36    0.394      0.000   13.871    257.37    3.13x     9     
+  dot     float32   72    0.079      0.000   2.829     1286.71   15.64x    22    
+  cov     float32   1     0.847      0.000   0.857     119.58    1.00x     100   
+  cov     float32   2     0.474      0.000   0.949     213.85    1.79x     89    
+  cov     float32   4     0.298      0.000   1.193     339.56    2.84x     71    
+  cov     float32   8     0.237      0.000   1.895     426.91    3.57x     45    
+  cov     float32   16    0.198      0.000   3.170     510.63    4.27x     27    
+  cov     float32   18    0.196      0.000   3.527     516.04    4.32x     24    
+  cov     float32   32    0.235      0.000   7.517     430.30    3.60x     11    
+  cov     float32   36    0.240      0.000   8.537     422.44    3.53x     10    
+  cov     float32   72    0.234      0.000   8.363     433.68    3.63x     5     
+  inv     float32   1     0.587      0.000   0.587     200.90    1.00x     100   
+  inv     float32   2     0.406      0.000   0.812     290.58    1.45x     72    
+  inv     float32   4     0.316      0.000   1.259     373.40    1.86x     46    
+  inv     float32   8     0.267      0.000   2.128     442.74    2.20x     28    
+  inv     float32   16    0.260      0.000   4.153     453.67    2.26x     14    
+  inv     float32   18    0.266      0.000   4.782     443.05    2.21x     12    
+  inv     float32   32    0.270      0.000   8.538     437.22    2.18x     7     
+  inv     float32   36    0.267      0.000   9.543     441.65    2.20x     6     
+  inv     float32   72    0.292      0.000   9.833     403.79    2.01x     3     
+  sqrtm   float32   1     42.512     0.000   42.154    —         1.00x     100   
+  sqrtm   float32   2     26.418     0.000   46.340    —         1.61x     80    
+  sqrtm   float32   4     18.384     0.000   53.648    —         2.31x     58    
+  sqrtm   float32   8     15.330     0.000   76.249    —         2.77x     35    
+  sqrtm   float32   16    14.763     0.000   125.112   —         2.88x     18    
+  sqrtm   float32   18    28.124     0.000   194.513   —         1.51x     8     
+  sqrtm   float32   32    18.397     0.000   302.099   —         2.31x     7     
+  sqrtm   float32   36    18.762     0.000   337.393   —         2.27x     6     
+  sqrtm   float32   72    19.774     0.000   348.863   —         2.15x     3     
+                                                                                 
+                          Phase NUMA — affinité CPU                           
+                                                                              
+  op      mode                  wall (s)   CPU (s)   GF/s      pic RSS (MiB)  
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  dot     all-sockets           0.101      3.630     1002.46   524            
+  cov     all-sockets           0.330      10.499    306.96    680            
+  inv     all-sockets           0.400      11.183    295.13    486            
+  sqrtm   all-sockets           18.323     330.111   —         606            
+  dot     single-socket-local   0.099      3.553     1023.58   618            
+  cov     single-socket-local   0.409      8.664     247.58    774            
+  inv     single-socket-local   0.437      10.043    270.14    578            
+  sqrtm   single-socket-local   14.891     294.630   —         752            
+  dot     cross-socket-remote   0.087      3.115     1168.78   753            
+  cov     cross-socket-remote   0.240      8.523     422.65    909            
+  inv     cross-socket-remote   0.299      10.139    395.08    705            
+  sqrtm   cross-socket-remote   14.814     294.157   —         823            
+                                                                              
+                  Phase techno — NumPy / Dask / Xarray                  
+                                                                        
+  op    mode              wall (s)   CPU (s)   GF/s      pic RSS (MiB)  
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  dot   numpy             0.096      3.437     1058.41   667            
+  cov   numpy             0.240      8.604     422.65    823            
+  dot   dask/chunk=1850   0.355      19.046    285.43    1,647          
+  cov   dask/chunk=1850   0.868      18.537    116.72    2,203          
+  dot   dask/chunk=925    0.545      34.136    185.95    2,661          
+  cov   dask/chunk=925    1.234      61.180    82.10     3,446          
+  dot   dask/chunk=462    1.747      100.900   57.97     3,496          
+  cov   dask/chunk=462    2.247      132.546   45.08     3,585          
+  dot   xarray            0.093      0.106     1086.06   3,543          
+                                                                        
+╔════════════════════════════════════ Diagnostic automatique & recommandations ════════════════════════════════════╗
+║ Backend BLAS détecté : mkl (v2026.1-Product, 36 threads défaut).                                                 ║
+║ • dot : optimum à 32 threads (0.071s).                                                                           ║
+║ • cov : optimum à 18 threads (0.196s).                                                                           ║
+║ • inv : optimum à 16 threads (0.260s).                                                                           ║
+║ • sqrtm : optimum à 16 threads (14.763s).                                                                        ║
+║ • dot : cross-socket est ~0.9x plus lent que single-socket-local (régime NUMA pénalisant).                       ║
+║ • cov : cross-socket est ~0.6x plus lent que single-socket-local (régime NUMA pénalisant).                       ║
+║ • inv : cross-socket est ~0.7x plus lent que single-socket-local (régime NUMA pénalisant).                       ║
+║ • sqrtm : cross-socket est ~1.0x plus lent que single-socket-local (régime NUMA pénalisant).                     ║
+║ • dot : Dask 3.71x plus lent que NumPy monolithique -> le chunking ne paie PAS à cette taille (overhead > gain). ║
+║ • cov : Dask 3.62x plus lent que NumPy monolithique -> le chunking ne paie PAS à cette taille (overhead > gain). ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
