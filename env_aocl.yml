@@ -1,0 +1,80 @@
+# env_aocl.yml — Environnement de benchmark NumPy/SciPy lié à BLIS (base open-source d'AOCL)
+#
+# Objectif : fournir un 3e backend BLAS pour comparer OpenBLAS / MKL / BLIS
+# sur le serveur de prod (Xeon Skylake-SP),即使 BLIS n'est pas optimal sur Intel.
+#
+# ⚠ AVERTISSEMENTS IMPORTANTS — à lire avant d'interpréter les résultats ⚠
+#
+# 1. AOCL (AMD Optimizing CPU Libraries) est la distribution officielle AMD
+#    (AOCL-BLIS, AOCL-FLAME, etc.) téléchargeable sur developer.amd.com.
+#    AOCL n'est PAS distribué via conda-forge. Ce fichier installe
+#    **BLIS vanilla** (projet open-source AMD/flame), qui est la base
+#    open-source d'AOCL-BLIS — mais SANS les kernels spécifiques EPYC/Zen
+#    qu'AMD ajoute dans AOCL officiel. Le potentiel réel d'AOCL sur EPYC
+#    n'est PAS mesuré ici ; pour ça il faut la tarball officielle AMD.
+#
+# 2. Sur le serveur de prod Xeon Skylake-SP, BLIS n'apportera PAS d'avantage
+#    (domaine Intel). Intérêt : point de données "3e voie" pour valider que
+#    le diagnostic du benchmark est cohérent quel que soit le backend.
+#
+# 3. Variante hybride : conda-forge ne fournit PAS de build blis moderne pour
+#    `liblapack`. Donc :
+#      - BLAS   (dot, cov)            -> BLIS  (backend mesuré, 2nde voie)
+#      - LAPACK (inv, sqrtm)          -> netlib (référence LAPACK, LENT)
+#    Les opérations LAPACK seront sensiblement plus lentes qu'avec OpenBLAS/MKL.
+#    Interpréter les résultats inv/sqrtm de env_aocl SANS les comparer
+#    directement à env.yml/env_mkl.yml — ce n'est pas apples-to-apples pour
+#    LAPACK. Seuls dot/cov (BLAS) sont comparables entre les 3 backends.
+#
+# Création   : mamba env create -f env_aocl.yml
+# Activation : mamba activate numa_bench_aocl
+# Vérif      : python -c "import threadpoolctl; \
+#                       [print(i) for i in threadpoolctl.threadpool_info()]"
+#               -> attendu : {'internal_api': 'blis', ...} pour BLAS
+#                            (+ éventuellement {'internal_api': 'openblas', ...}
+#                             si LAPACK retombe sur OpenBLAS plutôt que netlib,
+#                             selon la résolution conda au moment du create)
+#
+# Usage typique (serveur de prod) :
+#   mamba activate numa_bench_aocl
+#   python bench_numa_linalg.py -n 5500 --phases all --export ./out --tag aocl
+#
+# Alternative — AOCL officiel AMD (NON couvert par ce fichier)
+# -----
+# Pour installer AOCL officiel (kernels EPYC-spécifiques) sans sudo :
+#   1. Télécharger aocl-linux-gcc-*.tgz sur developer.amd.com
+#   2. Extraire dans ~/.local/aocl/<version>  (user-space, pas de root)
+#   3. export LD_LIBRARY_PATH=~/.local/aocl/<version>/<compiler>/lib
+#   4. Reconstruire numpy/scipy depuis les sources contre BLIS/LAPACK AOCL
+#      (il n'existe pas de wheel pip pré-linkée ; build nécessaire).
+# Plus fragile mais seul moyen d'avoir les kernels AMD officiels.
+
+name: numa_bench_aocl
+channels:
+  - conda-forge
+dependencies:
+  # Interpréteur
+  - python=3.12
+
+  # Stack scientifique (mêmes versions que env_mkl.yml pour comparabilité)
+  - numpy=2.5.2
+  - scipy=1.18.0
+  - dask=2026.7.1
+  - xarray=2026.7.0
+
+  # Instrumentation du benchmark
+  - psutil=7.2.2
+  - threadpoolctl=3.6.0
+  - rich=15.0.0
+
+  # Backend BLAS : BLIS (base open-source d'AOCL-BLIS).
+  # Le seul build-string blis disponible sur conda-forge est la 3.8.0 ; on ne
+  # pin pas la version mineure pour laisser conda-forge résoudre la compat.
+  - libblas=*=*blis
+
+  # LAPACK : pas de variante blis moderne sur conda-forge. conda résoudra
+  # vers netlib (référence LENTE) — c'est intentionnel pour isoler l'effet
+  # BLIS pur sur BLAS sans mélanger avec OpenBLAS LAPACK. Si on voulait BLIS
+  # pour BLAS + OpenBLAS pour LAPACK, il faudrait FlexiBLAS (plus complexe).
+  # On laisse explicitement liblapack non-pinné.
+  - liblapack
