@@ -1,0 +1,367 @@
+conda-forge/linux-64                                        Using cache
+conda-forge/noarch                                          Using cache
+
+
+Transaction
+
+  Prefix: /home/karyu/miniforge3/envs/numa_bench_mkl
+
+  Updating specs:
+
+   - python=3.12
+   - numpy
+   - scipy
+   - psutil
+   - threadpoolctl
+   - rich
+   - dask
+   - xarray
+   - libblas[build="*mkl"]
+   - liblapack[build="*mkl"]
+   - libcblas[build="*mkl"]
+   - liblapacke[build="*mkl"]
+
+
+  Package                                  Version  Build                  Channel           Size
+───────────────────────────────────────────────────────────────────────────────────────────────────
+  Install:
+───────────────────────────────────────────────────────────────────────────────────────────────────
+
+  + _openmp_mutex                              4.5  7_kmp_llvm             conda-forge     Cached
+  + aws-c-auth                              0.10.4  hb7a77c6_1             conda-forge     Cached
+  + aws-c-cal                               0.9.14  h2aa3ae6_4             conda-forge     Cached
+  + aws-c-common                            0.14.2  hb03c661_0             conda-forge     Cached
+  + aws-c-compression                        0.3.2  h720e601_4             conda-forge     Cached
+  + aws-c-event-stream                       0.7.1  h6ffeea8_4             conda-forge     Cached
+  + aws-c-http                              0.11.0  h38ae05a_4             conda-forge     Cached
+  + aws-c-io                                0.27.3  h6f4d18d_1             conda-forge     Cached
+  + aws-c-mqtt                              0.16.0  h21f4ec5_2             conda-forge     Cached
+  + aws-c-s3                                0.12.8  h46fcd08_1             conda-forge     Cached
+  + aws-c-sdkutils                           0.2.7  h720e601_2             conda-forge     Cached
+  + aws-checksums                           0.2.10  h720e601_4             conda-forge     Cached
+  + aws-crt-cpp                             0.40.1  h102d43b_3             conda-forge     Cached
+  + aws-sdk-cpp                           1.11.833  hc7390e0_9             conda-forge     Cached
+  + azure-core-cpp                          1.16.3  h206d751_0             conda-forge     Cached
+  + azure-identity-cpp                      1.13.3  h71f81a8_2             conda-forge     Cached
+  + azure-storage-blobs-cpp                12.18.0  h74b55db_1             conda-forge     Cached
+  + azure-storage-common-cpp               12.14.0  hf596fc9_1             conda-forge     Cached
+  + azure-storage-files-datalake-cpp       12.16.0  h1f05bef_1             conda-forge     Cached
+  + bokeh                                    3.9.2  pyhd8ed1ab_0           conda-forge     Cached
+  + bzip2                                    1.0.8  hda65f42_10            conda-forge     Cached
+  + c-ares                                  1.34.8  h280c20c_1             conda-forge     Cached
+  + ca-certificates                      2026.7.22  hbd8a1cb_0             conda-forge     Cached
+  + click                                    8.4.2  pyhc90fa1f_0           conda-forge     Cached
+  + cloudpickle                              3.1.2  pyhcf101f3_1           conda-forge     Cached
+  + contourpy                                1.3.3  py312h0a2e395_4        conda-forge      320kB
+  + cytoolz                                  1.1.0  py312h4c3975b_2        conda-forge      624kB
+  + dask                                  2026.7.1  pyhc364b38_0           conda-forge     Cached
+  + dask-core                             2026.7.1  pyhc364b38_0           conda-forge     Cached
+  + distributed                           2026.7.1  pyhc364b38_0           conda-forge     Cached
+  + fsspec                                2026.7.0  pyhd8ed1ab_0           conda-forge     Cached
+  + gflags                                   2.3.1  h54a6638_0             conda-forge     Cached
+  + glog                                     0.7.1  hb7133d2_1             conda-forge     Cached
+  + icu                                       78.3  h54a6638_2             conda-forge     Cached
+  + importlib-metadata                       9.0.0  pyhcf101f3_0           conda-forge     Cached
+  + jinja2                                   3.1.6  pyhcf101f3_1           conda-forge     Cached
+  + keyutils                                 1.6.3  hb9d3cd8_0             conda-forge     Cached
+  + krb5                                    1.22.2  hbde042b_1             conda-forge     Cached
+  + lcms2                                   2.19.1  h0c24ade_1             conda-forge     Cached
+  + ld_impl_linux-64                        2.46.1  default_hbd61a6d_102   conda-forge     Cached
+  + lerc                                     4.2.0  hdb68285_0             conda-forge     Cached
+  + libabseil                           20260526.0  cxx17_h7b12aa8_1       conda-forge     Cached
+  + libarrow                                25.0.0  hcc2f0d9_4_cpu         conda-forge     Cached
+  + libarrow-acero                          25.0.0  h635bf11_4_cpu         conda-forge     Cached
+  + libarrow-compute                        25.0.0  h53684a4_4_cpu         conda-forge     Cached
+  + libarrow-dataset                        25.0.0  h635bf11_4_cpu         conda-forge     Cached
+  + libarrow-substrait                      25.0.0  h66fbfdd_4_cpu         conda-forge     Cached
+  + libblas                                 3.11.0  9_h5875eb1_mkl         conda-forge       18kB
+  + libbrotlicommon                          1.2.0  hb03c661_1             conda-forge     Cached
+  + libbrotlidec                             1.2.0  hb03c661_1             conda-forge     Cached
+  + libbrotlienc                             1.2.0  hb03c661_1             conda-forge     Cached
+  + libcblas                                3.11.0  9_hfef963f_mkl         conda-forge       18kB
+  + libcrc32c                                1.1.2  h9c3ff4c_0             conda-forge     Cached
+  + libcurl                                 8.21.0  heca4667_4             conda-forge     Cached
+  + libdeflate                                1.25  hd45a770_1             conda-forge     Cached
+  + libedit                           3.1.20250104  pl5321h7949ede_0       conda-forge     Cached
+  + libev                                     4.33  h280c20c_3             conda-forge     Cached
+  + libevent                                2.1.12  hf998b51_1             conda-forge     Cached
+  + libexpat                                 2.8.1  hecca717_1             conda-forge     Cached
+  + libffi                                   3.5.2  h3435931_0             conda-forge     Cached
+  + libfreetype                             2.14.3  ha770c72_1             conda-forge     Cached
+  + libfreetype6                            2.14.3  h73754d4_1             conda-forge     Cached
+  + libgcc                                  16.1.0  ha9f2e26_1             conda-forge     Cached
+  + libgcc-ng                               16.1.0  h69a702a_1             conda-forge     Cached
+  + libgfortran                             16.1.0  h69a702a_1             conda-forge     Cached
+  + libgfortran5                            16.1.0  h79bb938_1             conda-forge     Cached
+  + libgoogle-cloud                          3.8.0  hbc29df5_0             conda-forge     Cached
+  + libgoogle-cloud-storage                  3.8.0  hdbdcf42_0             conda-forge     Cached
+  + libgrpc                                 1.82.1  h792040b_0             conda-forge     Cached
+  + libhwloc                                2.13.0  default_he001693_1000  conda-forge     Cached
+  + libiconv                                  1.18  h3b78370_2             conda-forge     Cached
+  + libjpeg-turbo                            3.2.0  hb03c661_1             conda-forge     Cached
+  + liblapack                               3.11.0  9_h5e43f62_mkl         conda-forge       18kB
+  + liblapacke                              3.11.0  9_hdba1596_mkl         conda-forge       18kB
+  + liblzma                                  5.8.3  hb03c661_1             conda-forge     Cached
+  + libnghttp2                              1.68.1  h877daf1_0             conda-forge     Cached
+  + libnsl                                   2.0.1  hb9d3cd8_1             conda-forge     Cached
+  + libopentelemetry-cpp                    1.27.0  h3133023_1             conda-forge     Cached
+  + libopentelemetry-cpp-headers            1.27.0  ha770c72_1             conda-forge     Cached
+  + libparquet                              25.0.0  h7376487_4_cpu         conda-forge     Cached
+  + libpng                                  1.6.58  h421ea60_0             conda-forge     Cached
+  + libprotobuf                             7.35.1  h2840a7c_2             conda-forge     Cached
+  + libpsl                                  0.23.0  hf670292_0             conda-forge     Cached
+  + libre2-11                           2025.11.05  h60473fc_2             conda-forge     Cached
+  + libsqlite                               3.53.4  hf4e2dac_0             conda-forge     Cached
+  + libssh2                                 1.11.1  hcf80075_0             conda-forge     Cached
+  + libstdcxx                               16.1.0  h934c35e_1             conda-forge     Cached
+  + libstdcxx-ng                            16.1.0  hdf11a46_1             conda-forge     Cached
+  + libthrift                               0.22.0  h7d032f7_2             conda-forge     Cached
+  + libtiff                                  4.7.2  h9d88235_0             conda-forge     Cached
+  + libutf8proc                             2.11.3  hfe17d71_0             conda-forge     Cached
+  + libuuid                                 2.42.2  h5347b49_0             conda-forge     Cached
+  + libwebp-base                             1.6.0  hd42ef1d_1             conda-forge     Cached
+  + libxcb                                  1.17.0  h8a09558_0             conda-forge     Cached
+  + libxcrypt                               4.4.38  h280c20c_0             conda-forge      102kB
+  + libxml2                                 2.15.3  h49c6c72_0             conda-forge     Cached
+  + libxml2-16                              2.15.3  hca6bf5a_0             conda-forge     Cached
+  + libzlib                                  1.3.2  h25fd6f3_3             conda-forge     Cached
+  + llvm-openmp                             22.1.8  h4922eb0_0             conda-forge     Cached
+  + locket                                   1.0.0  pyhd8ed1ab_0           conda-forge     Cached
+  + lz4                                      4.4.5  py312h3d67a73_1        conda-forge       44kB
+  + lz4-c                                   1.10.0  h5888daf_1             conda-forge     Cached
+  + markdown-it-py                           4.2.0  pyhd8ed1ab_0           conda-forge     Cached
+  + markupsafe                               3.0.3  py312h8a5da7c_1        conda-forge       26kB
+  + mdurl                                    0.1.2  pyhd8ed1ab_1           conda-forge     Cached
+  + mkl                                   2026.1.0  hecca717_244           conda-forge      143MB
+  + msgpack-python                           1.2.1  py312h0a2e395_1        conda-forge      113kB
+  + narwhals                                2.24.0  pyhcf101f3_0           conda-forge     Cached
+  + ncurses                                    6.6  hdb14827_1             conda-forge     Cached
+  + nlohmann_json                           3.12.0  h54a6638_2             conda-forge     Cached
+  + numpy                                    2.5.2  py312h33ff503_0        conda-forge        9MB
+  + openjpeg                                 2.5.4  h55fea9a_0             conda-forge     Cached
+  + openssl                                  3.6.3  h35e630c_1             conda-forge     Cached
+  + orc                                      2.3.1  h443056b_0             conda-forge     Cached
+  + packaging                                 26.3  pyhc364b38_0           conda-forge     Cached
+  + pandas                                   3.0.5  py312h8ecdadd_1        conda-forge       15MB
+  + partd                                    1.4.2  pyhd8ed1ab_0           conda-forge     Cached
+  + pillow                                  12.3.0  py312h50c33e8_0        conda-forge        1MB
+  + pip                                     26.2.1  pyh8b19718_0           conda-forge        1MB
+  + prometheus-cpp                           1.3.0  ha5d0236_0             conda-forge     Cached
+  + psutil                                   7.2.2  py312h5253ce2_0        conda-forge      226kB
+  + pthread-stubs                              0.4  hb03c661_1003          conda-forge     Cached
+  + pyarrow                                 25.0.0  py312h7900ff3_0        conda-forge       26kB
+  + pyarrow-core                            25.0.0  py312h2054cf2_0_cpu    conda-forge        5MB
+  + pygments                                2.20.0  pyhd8ed1ab_0           conda-forge     Cached
+  + python                                 3.12.13  hd63d673_0_cpython     conda-forge       32MB
+  + python-dateutil                    2.9.0.post0  pyhe01879c_2           conda-forge     Cached
+  + python_abi                                3.12  8_cp312                conda-forge        7kB
+  + pyyaml                                   6.0.3  py312h8a5da7c_1        conda-forge      198kB
+  + re2                                 2025.11.05  h94463f1_2             conda-forge     Cached
+  + readline                                   8.3  h853b02a_0             conda-forge     Cached
+  + rich                                    15.0.0  pyhcf101f3_0           conda-forge     Cached
+  + s2n                                      1.7.5  h7e3ee7f_1             conda-forge     Cached
+  + scipy                                   1.18.0  py312h54fa4ab_0        conda-forge       17MB
+  + setuptools                              84.0.0  pyh332efcf_0           conda-forge      524kB
+  + six                                     1.17.0  pyhe01879c_1           conda-forge     Cached
+  + snappy                                   1.2.2  h03e3b7b_1             conda-forge     Cached
+  + sortedcontainers                         2.4.0  pyhd8ed1ab_1           conda-forge     Cached
+  + tbb                                   2023.0.0  hab88423_2             conda-forge     Cached
+  + tblib                                    3.2.2  pyhcf101f3_0           conda-forge     Cached
+  + threadpoolctl                            3.6.0  pyhecae5ae_0           conda-forge     Cached
+  + tk                                      8.6.13  noxft_hd70dff1_3       conda-forge     Cached
+  + toolz                                    1.1.0  pyhd8ed1ab_1           conda-forge     Cached
+  + tornado                                  6.5.8  py312h4c3975b_0        conda-forge      870kB
+  + typing_extensions                       4.16.0  pyhcf101f3_0           conda-forge     Cached
+  + tzdata                                   2026c  h151e31d_0             conda-forge     Cached
+  + wheel                                   0.47.0  pyhd8ed1ab_0           conda-forge       33kB
+  + xarray                                2026.7.0  pyhc364b38_0           conda-forge     Cached
+  + xorg-libxau                             1.0.12  hb03c661_2             conda-forge     Cached
+  + xorg-libxdmcp                            1.1.5  hb03c661_2             conda-forge     Cached
+  + xyzservices                           2026.3.0  pyhd8ed1ab_0           conda-forge     Cached
+  + yaml                                     0.2.5  h280c20c_3             conda-forge     Cached
+  + zict                                     3.0.0  pyhd8ed1ab_1           conda-forge     Cached
+  + zipp                                     4.1.0  pyhcf101f3_0           conda-forge     Cached
+  + zlib                                     1.3.2  h25fd6f3_3             conda-forge     Cached
+  + zlib-ng                                  2.3.3  hceb46e0_1             conda-forge     Cached
+  + zstd                                     1.5.7  hb78ec9c_6             conda-forge     Cached
+
+  Summary:
+
+  Install: 157 packages
+
+  Total download: 227MB
+
+───────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+Transaction starting
+Linking python_abi-3.12-8_cp312
+Linking tzdata-2026c-h151e31d_0
+Linking ca-certificates-2026.7.22-hbd8a1cb_0
+Linking libzlib-1.3.2-h25fd6f3_3
+Linking llvm-openmp-22.1.8-h4922eb0_0
+Linking libopentelemetry-cpp-headers-1.27.0-ha770c72_1
+Linking nlohmann_json-3.12.0-h54a6638_2
+Linking zlib-1.3.2-h25fd6f3_3
+Linking zstd-1.5.7-hb78ec9c_6
+Linking _openmp_mutex-4.5-7_kmp_llvm
+Linking ld_impl_linux-64-2.46.1-default_hbd61a6d_102
+Linking libgcc-16.1.0-ha9f2e26_1
+Linking libiconv-1.18-h3b78370_2
+Linking libbrotlicommon-1.2.0-hb03c661_1
+Linking aws-c-common-0.14.2-hb03c661_0
+Linking keyutils-1.6.3-hb9d3cd8_0
+Linking libev-4.33-h280c20c_3
+Linking c-ares-1.34.8-h280c20c_1
+Linking libgcc-ng-16.1.0-h69a702a_1
+Linking libutf8proc-2.11.3-hfe17d71_0
+Linking tk-8.6.13-noxft_hd70dff1_3
+Linking libffi-3.5.2-h3435931_0
+Linking libdeflate-1.25-hd45a770_1
+Linking xorg-libxdmcp-1.1.5-hb03c661_2
+Linking xorg-libxau-1.0.12-hb03c661_2
+Linking pthread-stubs-0.4-hb03c661_1003
+Linking libwebp-base-1.6.0-hd42ef1d_1
+Linking libjpeg-turbo-3.2.0-hb03c661_1
+Linking libpng-1.6.58-h421ea60_0
+Linking openssl-3.6.3-h35e630c_1
+Linking libxcrypt-4.4.38-h280c20c_0
+Linking libuuid-2.42.2-h5347b49_0
+Linking libnsl-2.0.1-hb9d3cd8_1
+Linking liblzma-5.8.3-hb03c661_1
+Linking libexpat-2.8.1-hecca717_1
+Linking bzip2-1.0.8-hda65f42_10
+Linking yaml-0.2.5-h280c20c_3
+Linking ncurses-6.6-hdb14827_1
+Linking libgfortran5-16.1.0-h79bb938_1
+Linking libstdcxx-16.1.0-h934c35e_1
+Linking libbrotlienc-1.2.0-hb03c661_1
+Linking libbrotlidec-1.2.0-hb03c661_1
+Linking aws-c-compression-0.3.2-h720e601_4
+Linking aws-checksums-0.2.10-h720e601_4
+Linking aws-c-sdkutils-0.2.7-h720e601_2
+Linking libxcb-1.17.0-h8a09558_0
+Linking libfreetype6-2.14.3-h73754d4_1
+Linking libevent-2.1.12-hf998b51_1
+Linking s2n-1.7.5-h7e3ee7f_1
+Linking aws-c-cal-0.9.14-h2aa3ae6_4
+Linking libssh2-1.11.1-hcf80075_0
+Linking libedit-3.1.20250104-pl5321h7949ede_0
+Linking readline-8.3-h853b02a_0
+Linking libgfortran-16.1.0-h69a702a_1
+Linking gflags-2.3.1-h54a6638_0
+Linking icu-78.3-h54a6638_2
+Linking snappy-1.2.2-h03e3b7b_1
+Linking libabseil-20260526.0-cxx17_h7b12aa8_1
+Linking libnghttp2-1.68.1-h877daf1_0
+Linking libstdcxx-ng-16.1.0-hdf11a46_1
+Linking lerc-4.2.0-hdb68285_0
+Linking lz4-c-1.10.0-h5888daf_1
+Linking zlib-ng-2.3.3-hceb46e0_1
+Linking libfreetype-2.14.3-ha770c72_1
+Linking libthrift-0.22.0-h7d032f7_2
+Linking aws-c-io-0.27.3-h6f4d18d_1
+Linking krb5-1.22.2-hbde042b_1
+Linking glog-0.7.1-hb7133d2_1
+Linking libxml2-16-2.15.3-hca6bf5a_0
+Linking libpsl-0.23.0-hf670292_0
+Linking libsqlite-3.53.4-hf4e2dac_0
+Linking libprotobuf-7.35.1-h2840a7c_2
+Linking libre2-11-2025.11.05-h60473fc_2
+Linking libcrc32c-1.1.2-h9c3ff4c_0
+Linking libtiff-4.7.2-h9d88235_0
+Linking aws-c-event-stream-0.7.1-h6ffeea8_4
+Linking aws-c-http-0.11.0-h38ae05a_4
+Linking libxml2-2.15.3-h49c6c72_0
+Linking libcurl-8.21.0-heca4667_4
+Linking python-3.12.13-hd63d673_0_cpython
+Linking orc-2.3.1-h443056b_0
+Linking re2-2025.11.05-h94463f1_2
+Linking lcms2-2.19.1-h0c24ade_1
+Linking openjpeg-2.5.4-h55fea9a_0
+Linking aws-c-mqtt-0.16.0-h21f4ec5_2
+Linking aws-c-auth-0.10.4-hb7a77c6_1
+Linking libhwloc-2.13.0-default_he001693_1000
+Linking prometheus-cpp-1.3.0-ha5d0236_0
+Linking azure-core-cpp-1.16.3-h206d751_0
+Linking libgrpc-1.82.1-h792040b_0
+Linking aws-c-s3-0.12.8-h46fcd08_1
+Linking tbb-2023.0.0-hab88423_2
+Linking azure-storage-common-cpp-12.14.0-hf596fc9_1
+Linking azure-identity-cpp-1.13.3-h71f81a8_2
+Linking libopentelemetry-cpp-1.27.0-h3133023_1
+Linking aws-crt-cpp-0.40.1-h102d43b_3
+Linking mkl-2026.1.0-hecca717_244
+Linking azure-storage-blobs-cpp-12.18.0-h74b55db_1
+Linking libgoogle-cloud-3.8.0-hbc29df5_0
+Linking aws-sdk-cpp-1.11.833-hc7390e0_9
+Linking libblas-3.11.0-9_h5875eb1_mkl
+Linking azure-storage-files-datalake-cpp-12.16.0-h1f05bef_1
+Linking libgoogle-cloud-storage-3.8.0-hdbdcf42_0
+Linking libcblas-3.11.0-9_hfef963f_mkl
+Linking liblapack-3.11.0-9_h5e43f62_mkl
+Linking libarrow-25.0.0-hcc2f0d9_4_cpu
+Linking liblapacke-3.11.0-9_hdba1596_mkl
+Linking libparquet-25.0.0-h7376487_4_cpu
+Linking libarrow-compute-25.0.0-h53684a4_4_cpu
+Linking libarrow-acero-25.0.0-h635bf11_4_cpu
+Linking libarrow-dataset-25.0.0-h635bf11_4_cpu
+Linking libarrow-substrait-25.0.0-h66fbfdd_4_cpu
+Linking setuptools-84.0.0-pyh332efcf_0
+Linking packaging-26.3-pyhc364b38_0
+Linking wheel-0.47.0-pyhd8ed1ab_0
+Linking pip-26.2.1-pyh8b19718_0
+Linking zipp-4.1.0-pyhcf101f3_0
+Linking six-1.17.0-pyhe01879c_1
+Linking xyzservices-2026.3.0-pyhd8ed1ab_0
+Linking narwhals-2.24.0-pyhcf101f3_0
+Linking fsspec-2026.7.0-pyhd8ed1ab_0
+Linking zict-3.0.0-pyhd8ed1ab_1
+Linking toolz-1.1.0-pyhd8ed1ab_1
+Linking tblib-3.2.2-pyhcf101f3_0
+Linking sortedcontainers-2.4.0-pyhd8ed1ab_1
+Linking cloudpickle-3.1.2-pyhcf101f3_1
+Linking click-8.4.2-pyhc90fa1f_0
+Linking mdurl-0.1.2-pyhd8ed1ab_1
+Linking typing_extensions-4.16.0-pyhcf101f3_0
+Linking pygments-2.20.0-pyhd8ed1ab_0
+Linking threadpoolctl-3.6.0-pyhecae5ae_0
+Linking locket-1.0.0-pyhd8ed1ab_0
+Linking importlib-metadata-9.0.0-pyhcf101f3_0
+Linking python-dateutil-2.9.0.post0-pyhe01879c_2
+Linking markdown-it-py-4.2.0-pyhd8ed1ab_0
+Linking partd-1.4.2-pyhd8ed1ab_0
+Linking rich-15.0.0-pyhcf101f3_0
+Linking pyarrow-core-25.0.0-py312h2054cf2_0_cpu
+Linking markupsafe-3.0.3-py312h8a5da7c_1
+Linking pillow-12.3.0-py312h50c33e8_0
+Linking lz4-4.4.5-py312h3d67a73_1
+Linking tornado-6.5.8-py312h4c3975b_0
+Linking pyyaml-6.0.3-py312h8a5da7c_1
+Linking msgpack-python-1.2.1-py312h0a2e395_1
+Linking psutil-7.2.2-py312h5253ce2_0
+Linking numpy-2.5.2-py312h33ff503_0
+Linking cytoolz-1.1.0-py312h4c3975b_2
+Linking pyarrow-25.0.0-py312h7900ff3_0
+Linking contourpy-1.3.3-py312h0a2e395_4
+Linking pandas-3.0.5-py312h8ecdadd_1
+Linking scipy-1.18.0-py312h54fa4ab_0
+Linking jinja2-3.1.6-pyhcf101f3_1
+Linking dask-core-2026.7.1-pyhc364b38_0
+Linking xarray-2026.7.0-pyhc364b38_0
+Linking bokeh-3.9.2-pyhd8ed1ab_0
+Linking distributed-2026.7.1-pyhc364b38_0
+Linking dask-2026.7.1-pyhc364b38_0
+
+Transaction finished
+
+
+To activate this environment, use:
+
+    mamba activate numa_bench_mkl
+
+Or to execute a single command in this environment, use:
+
+    mamba run -n numa_bench_mkl mycommand
+

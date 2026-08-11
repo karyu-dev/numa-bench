@@ -1,0 +1,7 @@
+
+error    libmamba Could not solve for environment specs
+    The following packages are incompatible
+    ├─ blas =mkl * does not exist (perhaps a typo or a missing channel);
+    ├─ libblas =mkl * does not exist (perhaps a typo or a missing channel);
+    └─ liblapack =mkl * does not exist (perhaps a typo or a missing channel).
+critical libmamba Could not solve for environment specs

@@ -1,0 +1,279 @@
+{
+  "tag": "smoke_ob",
+  "horodatage": "2026-08-11T09:30:05+0000",
+  "topologie": {
+    "modele_cpu": "AMD Ryzen 9 5900X 12-Core Processor",
+    "c\u0153urs_physiques": 12,
+    "c\u0153urs_logiques": 24,
+    "n_sockets": 1,
+    "cpus_par_noeud": {
+      "0": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "distances_numa": {
+      "0": [
+        10
+      ]
+    },
+    "backend_blas": "openblas",
+    "version_blas": "0.3.34",
+    "clicher_blas": "/home/karyu/miniforge3/envs/numa_bench_env/lib/libopenblasp-r0.3.34.so",
+    "n_threads_blas": 24,
+    "ram_totale_mib": 31994.08203125,
+    "ram_disponible_mib": 28179.37890625
+  },
+  "resultats": [
+    {
+      "op": "dot",
+      "dtype": "float64",
+      "n": 800,
+      "mode": "numa:all-sockets",
+      "wall_s": 0.003248973000154365,
+      "wall_iqr_s": 0.0,
+      "cpu_s": 0.06949049299999999,
+      "pic_rss_mib": 189.1171875,
+      "gflops": 315.17651884190724,
+      "speedup_vs_1thr": null,
+      "efficacite_pct": null,
+      "n_threads": 12,
+      "extra": {
+        "backend": "openblas"
+      }
+    },
+    {
+      "op": "cov",
+      "dtype": "float64",
+      "n": 800,
+      "mode": "numa:all-sockets",
+      "wall_s": 0.00808588600011717,
+      "wall_iqr_s": 0.0,
+      "cpu_s": 0.18395142600000014,
+      "pic_rss_mib": 186.69140625,
+      "gflops": 126.64042010797104,
+      "speedup_vs_1thr": null,
+      "efficacite_pct": null,
+      "n_threads": 12,
+      "extra": {
+        "backend": "openblas"
+      }
+    },
+    {
+      "op": "inv",
+      "dtype": "float64",
+      "n": 800,
+      "mode": "numa:all-sockets",
+      "wall_s": 0.014891294999870297,
+      "wall_iqr_s": 0.0,
+      "cpu_s": 0.16994690599999984,
+      "pic_rss_mib": 196.29296875,
+      "gflops": 80.11123277125265,
+      "speedup_vs_1thr": null,
+      "efficacite_pct": null,
+      "n_threads": 12,
+      "extra": {
+        "backend": "openblas"
+      }
+    },
+    {
+      "op": "sqrtm",
+      "dtype": "float64",
+      "n": 800,
+      "mode": "numa:all-sockets",
+      "wall_s": 0.22862688900022476,
+      "wall_iqr_s": 0.0,
+      "cpu_s": 2.736996583,
+      "pic_rss_mib": 216.36328125,
+      "gflops": null,
+      "speedup_vs_1thr": null,
+      "efficacite_pct": null,
+      "n_threads": 12,
+      "extra": {
+        "backend": "openblas"
+      }
+    },
+    {
+      "op": "dot",
+      "dtype": "float64",
+      "n": 800,
+      "mode": "tech:numpy",
+      "wall_s": 0.002347681000173907,
+      "wall_iqr_s": 0.0,
+      "cpu_s": 0.04272537099999951,
+      "pic_rss_mib": 216.484375,
+      "gflops": 436.1751021216878,
+      "speedup_vs_1thr": null,
+      "efficacite_pct": null,
+      "n_threads": 12,
+      "extra": {
+        "backend": "openblas"
+      }
+    },
+    {
+      "op": "cov",
+      "dtype": "float64",
+      "n": 800,
+      "mode": "tech:numpy",
+      "wall_s": 0.0030443699997704243,
+      "wall_iqr_s": 0.0,
+      "cpu_s": 0.06306724000000052,
+      "pic_rss_mib": 216.484375,
+      "gflops": 336.358589815699,
+      "speedup_vs_1thr": null,
+      "efficacite_pct": null,
+      "n_threads": 12,
+      "extra": {
+        "backend": "openblas"
+      }
+    },
+    {
+      "op": "dot",
+      "dtype": "float64",
+      "n": 800,
+      "mode": "tech:dask/chunk=400",
+      "wall_s": 0.014351307999277196,
+      "wall_iqr_s": 0.0,
+      "cpu_s": 0.17126945900000123,
+      "pic_rss_mib": 247.46484375,
+      "gflops": 71.35238126389412,
+      "speedup_vs_1thr": null,
+      "efficacite_pct": null,
+      "n_threads": 12,
+      "extra": {
+        "backend": "openblas",
+        "chunk": 400
+      }
+    },
+    {
+      "op": "cov",
+      "dtype": "float64",
+      "n": 800,
+      "mode": "tech:dask/chunk=400",
+      "wall_s": 0.015529324000453926,
+      "wall_iqr_s": 0.0,
+      "cpu_s": 0.18606774900000111,
+      "pic_rss_mib": 270.4765625,
+      "gflops": 65.93976659705653,
+      "speedup_vs_1thr": null,
+      "efficacite_pct": null,
+      "n_threads": 12,
+      "extra": {
+        "backend": "openblas",
+        "chunk": 400
+      }
+    },
+    {
+      "op": "dot",
+      "dtype": "float64",
+      "n": 800,
+      "mode": "tech:dask/chunk=200",
+      "wall_s": 0.019632117000583094,
+      "wall_iqr_s": 0.0,
+      "cpu_s": 0.23777306399999887,
+      "pic_rss_mib": 286.34375,
+      "gflops": 52.15942834741593,
+      "speedup_vs_1thr": null,
+      "efficacite_pct": null,
+      "n_threads": 12,
+      "extra": {
+        "backend": "openblas",
+        "chunk": 200
+      }
+    },
+    {
+      "op": "cov",
+      "dtype": "float64",
+      "n": 800,
+      "mode": "tech:dask/chunk=200",
+      "wall_s": 0.030534330999216763,
+      "wall_iqr_s": 0.0,
+      "cpu_s": 0.3829800619999997,
+      "pic_rss_mib": 293.2578125,
+      "gflops": 33.536022126250835,
+      "speedup_vs_1thr": null,
+      "efficacite_pct": null,
+      "n_threads": 12,
+      "extra": {
+        "backend": "openblas",
+        "chunk": 200
+      }
+    },
+    {
+      "op": "dot",
+      "dtype": "float64",
+      "n": 800,
+      "mode": "tech:dask/chunk=100",
+      "wall_s": 0.09301701999993384,
+      "wall_iqr_s": 0.0,
+      "cpu_s": 0.30207941500000146,
+      "pic_rss_mib": 297.65625,
+      "gflops": 11.0087379707577,
+      "speedup_vs_1thr": null,
+      "efficacite_pct": null,
+      "n_threads": 12,
+      "extra": {
+        "backend": "openblas",
+        "chunk": 100
+      }
+    },
+    {
+      "op": "cov",
+      "dtype": "float64",
+      "n": 800,
+      "mode": "tech:dask/chunk=100",
+      "wall_s": 0.12317988599988894,
+      "wall_iqr_s": 0.0,
+      "cpu_s": 1.1444402019999984,
+      "pic_rss_mib": 303.07421875,
+      "gflops": 8.313045524339284,
+      "speedup_vs_1thr": null,
+      "efficacite_pct": null,
+      "n_threads": 12,
+      "extra": {
+        "backend": "openblas",
+        "chunk": 100
+      }
+    },
+    {
+      "op": "dot",
+      "dtype": "float64",
+      "n": 800,
+      "mode": "tech:xarray",
+      "wall_s": 0.0056320140001844265,
+      "wall_iqr_s": 0.0,
+      "cpu_s": 0.046149986999999726,
+      "pic_rss_mib": 303.16796875,
+      "gflops": 181.81772985054155,
+      "speedup_vs_1thr": null,
+      "efficacite_pct": null,
+      "n_threads": 12,
+      "extra": {
+        "backend": "openblas",
+        "chunk": 400
+      }
+    }
+  ]
+}
